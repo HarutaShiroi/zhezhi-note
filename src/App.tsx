@@ -1,51 +1,34 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
+import type { NoteItem } from "./types";
+// import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 
 function App() {
-  const [greetMsg, setGreetMsg] = useState("");
-  const [name, setName] = useState("");
+  // 引入状态管理，用于管理笔记列表
+  const [notes, setNotes] = useState<NoteItem[]>([]);
+  // 引入状态管理，用于管理当前选中的笔记ID
+  const [activeNoteId, setActiveNoteId] = useState<string>("");
+  // 当前选中的笔记
+  const activeNote = notes.find((note) => note.id === activeNoteId);
+  // 初始笔记列表
+  const initialNotes: NoteItem[] = [
+    {
+      id: "1",
+      title: "第一条便笺",
+      content: "这里是第一条便笺内容",
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    },
+    {
+      id: "2",
+      title: "编辑器计划",
+      content: "后续支持代码块、图片和手写涂鸦。",
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    },
+  ];
 
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMsg(await invoke("greet", { name }));
-  }
-
-  return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
-
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-
-      <form
-        className="row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          greet();
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(e) => setName(e.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMsg}</p>
-    </main>
-  );
+  return <main className="container"></main>;
 }
 
 export default App;
